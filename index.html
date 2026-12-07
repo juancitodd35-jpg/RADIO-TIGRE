@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <title>RADIO TIGRE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Cpath d='M16 18l8-6 8 5 8-5 8 6 4 14-6 18-14 7-14-7-6-18z' fill='%23ff7a00'/%3E%3Cpath d='M22 28l6 3-6 3zm20 0l-6 3 6 3zM26 42h12l-6 6z' fill='%23000000'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior compacta -->
+    <header class="top-bar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M12 18 L21 8 L29 14 L35 14 L43 8 L52 18 L56 34 L48 50 L32 58 L16 50 L8 34 Z" fill="#FF7A00" />
+          <path d="M16 24 L26 27 L18 31 Z" fill="#000000" />
+          <path d="M48 24 L38 27 L46 31 Z" fill="#000000" />
+          <path d="M25 18 L32 24 L39 18 L36 14 L32 18 L28 14 Z" fill="#000000" />
+          <path d="M27 38 L37 38 L32 45 Z" fill="#000000" />
+          <path d="M22 46 Q32 52 42 46" stroke="#000000" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <h1 class="brand-title">RADIO TIGRE</h1>
+          <span class="brand-sub" id="api-status">Buscando emisoras...</span>
+        </div>
+      </div>
+
+      <button type="button" class="list-toggle-btn" id="open-list-btn" aria-label="Ver las 6 emisoras">
+        <span id="station-counter">1 / 6</span>
+        <span class="list-pill">EMISORAS</span>
+      </button>
+    </header>
+
+    <!-- Controles principales para manejar -->
+    <main class="drive-deck">
+      <!-- BOTÓN GIGANTE ARRIBA: SUBIR EMISORA -->
+      <button type="button" class="giant-btn btn-up" id="btn-up" aria-label="Subir de emisora">
+        <div class="btn-arrow" aria-hidden="true">▲</div>
+        <div class="btn-label-group">
+          <span class="btn-main-text">ARRIBA · SUBIR</span>
+          <span class="btn-next-hint" id="hint-up">2. Radio Fiesta 104.9</span>
+        </div>
+      </button>
+
+      <!-- ZONA CENTRAL: EMISORA ACTUAL + BOTÓN GIGANTE PLAY / PAUSA -->
+      <section class="center-hub" aria-live="polite">
+        <div class="station-display">
+          <div class="station-meta-row">
+            <span class="station-badge" id="station-number">#1</span>
+            <span class="station-freq" id="station-freq">104.1 FM</span>
+            <span class="status-pill status-idle" id="playback-badge">LISTA</span>
+          </div>
+          <h2 class="station-name" id="station-name">Radio Cadena YSKL</h2>
+          <p class="stream-info" id="stream-info">Toca PLAY para escuchar</p>
+        </div>
+
+        <button type="button" class="giant-btn btn-play" id="btn-play" aria-label="Reproducir o pausar">
+          <span class="play-icon-wrap" id="play-icon-wrap" aria-hidden="true">
+            <svg class="icon-play" viewBox="0 0 48 48">
+              <polygon points="12,8 40,24 12,40" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="btn-play-text" id="play-btn-text">PLAY</span>
+        </button>
+      </section>
+
+      <!-- BOTÓN GIGANTE ABAJO: BAJAR EMISORA -->
+      <button type="button" class="giant-btn btn-down" id="btn-down" aria-label="Bajar de emisora">
+        <div class="btn-arrow" aria-hidden="true">▼</div>
+        <div class="btn-label-group">
+          <span class="btn-main-text">ABAJO · BAJAR</span>
+          <span class="btn-next-hint" id="hint-down">6. Radio Cadena Cuscatlán 98.5</span>
+        </div>
+      </button>
+    </main>
+  </div>
+
+  <!-- Lista rápida de las 6 emisoras (para elegir directo si está estacionado) -->
+  <div class="station-modal hidden" id="station-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <h2 id="modal-title">6 EMISORAS · EL SALVADOR</h2>
+      <button type="button" class="close-modal-btn" id="close-list-btn" aria-label="Cerrar lista">✕ CERRAR</button>
+    </div>
+    <ol class="station-list" id="station-list"></ol>
+    <div class="modal-footer">
+      <button type="button" class="refresh-api-btn" id="refresh-api-btn">↻ Buscar de nuevo en Radio Browser</button>
+    </div>
+  </div>
+
+  <!-- Reproductor HTML5 Audio -->
+  <audio id="radio-audio" preload="none" playsinline></audio>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
